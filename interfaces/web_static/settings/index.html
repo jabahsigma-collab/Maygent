@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maygent - Settings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo">Maygent</span>
+  <span class="badge">Settings</span>
+  <nav>
+    <a href="/">Chat</a>
+    <a href="/settings" class="active">Settings</a>
+    <a href="/tree">Tree</a>
+    <a href="/history">History</a>
+    <a href="/memory">Memory</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Self-improvement</h2>
+
+    <div class="row" data-key="auto_memory">
+      <div class="info"><strong>Auto memory</strong><p>Extract durable facts from chats (not every turn).</p></div>
+      <label class="switch"><input type="checkbox" id="auto_memory"><span></span></label>
+    </div>
+
+    <div class="row" data-key="auto_memory_every">
+      <div class="info"><strong>Auto memory frequency</strong><p>Run auto memory every N user turns.</p></div>
+      <input type="number" id="auto_memory_every" min="1" max="20" class="num">
+    </div>
+
+    <div class="row" data-key="auto_skills">
+      <div class="info"><strong>Auto skills</strong><p>Create a reusable skill after tool-heavy tasks.</p></div>
+      <label class="switch"><input type="checkbox" id="auto_skills"><span></span></label>
+    </div>
+
+    <div class="row" data-key="auto_skills_min_tools">
+      <div class="info"><strong>Auto skills threshold</strong><p>Minimum tool calls to trigger skill creation.</p></div>
+      <input type="number" id="auto_skills_min_tools" min="1" max="10" class="num">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Memory & context</h2>
+
+    <div class="row" data-key="session_search">
+      <div class="info"><strong>Past session search</strong><p>Check past sessions and inject relevant context before answering.</p></div>
+      <label class="switch"><input type="checkbox" id="session_search"><span></span></label>
+    </div>
+
+    <div class="row" data-key="session_search_top">
+      <div class="info"><strong>Past session results</strong><p>How many past messages to inject.</p></div>
+      <input type="number" id="session_search_top" min="1" max="10" class="num">
+    </div>
+
+    <div class="row" data-key="compress">
+      <div class="info"><strong>Context compression</strong><p>Auto-summarize long conversations before the context limit.</p></div>
+      <label class="switch"><input type="checkbox" id="compress"><span></span></label>
+    </div>
+
+    <div class="row" data-key="compress_threshold">
+      <div class="info"><strong>Compression threshold</strong><p>Messages in history before summarizing.</p></div>
+      <input type="number" id="compress_threshold" min="4" max="200" class="num">
+    </div>
+
+    <div class="row" data-key="embeddings">
+      <div class="info"><strong>Semantic memory (embeddings)</strong><p>Store and search memory by meaning using provider embeddings.</p></div>
+      <label class="switch"><input type="checkbox" id="embeddings"><span></span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Agents & scheduling</h2>
+
+    <div class="row" data-key="subagents">
+      <div class="info"><strong>Subagents</strong><p>Allow the agent to spawn subagents for parallel work.</p></div>
+      <label class="switch"><input type="checkbox" id="subagents"><span></span></label>
+    </div>
+
+    <div class="row" data-key="subagents_max">
+      <div class="info"><strong>Max subagents</strong><p>Maximum parallel subagents per turn.</p></div>
+      <input type="number" id="subagents_max" min="1" max="10" class="num">
+    </div>
+
+    <div class="row" data-key="cron">
+      <div class="info"><strong>Cron scheduler</strong><p>Run scheduled tasks in the background.</p></div>
+      <label class="switch"><input type="checkbox" id="cron"><span></span></label>
+    </div>
+
+    <div class="row" data-key="mcp">
+      <div class="info"><strong>MCP client</strong><p>Connect external MCP servers.</p></div>
+      <label class="switch"><input type="checkbox" id="mcp"><span></span></label>
+    </div>
+
+    <div class="row" data-key="plugins">
+      <div class="info"><strong>Plugins</strong><p>Load plugins from the plugins/ folder.</p></div>
+      <label class="switch"><input type="checkbox" id="plugins"><span></span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Interface & integrations</h2>
+
+    <div class="row" data-key="cli_streaming">
+      <div class="info"><strong>CLI streaming</strong><p>Stream answers token-by-token in the terminal.</p></div>
+      <label class="switch"><input type="checkbox" id="cli_streaming"><span></span></label>
+    </div>
+
+    <div class="row" data-key="browser">
+      <div class="info"><strong>Browser tool</strong><p>Allow the lightweight browser tool (open / links / text).</p></div>
+      <label class="switch"><input type="checkbox" id="browser"><span></span></label>
+    </div>
+
+    <div class="row" data-key="github.enabled">
+      <div class="info"><strong>GitHub integration</strong><p>Allow list_repos, search_repos, get_file, create_issue.</p></div>
+      <label class="switch"><input type="checkbox" id="github_enabled"><span></span></label>
+    </div>
+
+    <div class="row" data-key="github.token">
+      <div class="info"><strong>GitHub token</strong><p>Personal access token for the GitHub API.</p></div>
+      <input type="text" id="github_token" class="text" placeholder="ghp_...">
+    </div>
+
+    <div class="row" data-key="telegram.enabled">
+      <div class="info"><strong>Telegram bot</strong><p>Enable the Telegram bot gateway.</p></div>
+      <label class="switch"><input type="checkbox" id="telegram_enabled"><span></span></label>
+    </div>
+
+    <div class="row" data-key="telegram.token">
+      <div class="info"><strong>Telegram token</strong><p>Bot token from @BotFather.</p></div>
+      <input type="text" id="telegram_token" class="text" placeholder="123456:ABC...">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Advanced features</h2>
+
+    <div class="row" data-key="history">
+      <div class="info"><strong>History page</strong><p>Past sessions with continue/delete in the web UI.</p></div>
+      <label class="switch"><input type="checkbox" id="history"><span></span></label>
+    </div>
+
+    <div class="row" data-key="routing">
+      <div class="info"><strong>Model routing</strong><p>Cheap model for simple asks, powerful for complex.</p></div>
+      <label class="switch"><input type="checkbox" id="routing"><span></span></label>
+    </div>
+
+    <div class="row" data-key="routing.simple_model">
+      <div class="info"><strong>Routing: simple model</strong><p>Model name for easy questions.</p></div>
+      <input type="text" id="routing_simple_model" class="text" placeholder="e.g. gpt-4o-mini">
+    </div>
+
+    <div class="row" data-key="routing.complex_model">
+      <div class="info"><strong>Routing: complex model</strong><p>Model name for hard tasks.</p></div>
+      <input type="text" id="routing_complex_model" class="text" placeholder="e.g. gpt-4o">
+    </div>
+
+    <div class="row" data-key="routing.complex_keywords">
+      <div class="info"><strong>Routing: complex keywords</strong><p>Comma-separated words that trigger the powerful model.</p></div>
+      <input type="text" id="routing_complex_keywords" class="text wide" placeholder="code, fix, error">
+    </div>
+
+    <div class="row" data-key="goals">
+      <div class="info"><strong>Goal planner</strong><p>Long tasks with checklist steps (/plan).</p></div>
+      <label class="switch"><input type="checkbox" id="goals"><span></span></label>
+    </div>
+
+    <div class="row" data-key="a2a">
+      <div class="info"><strong>Agent-to-agent</strong><p>Two agents discuss a topic (visible in Tree).</p></div>
+      <label class="switch"><input type="checkbox" id="a2a"><span></span></label>
+    </div>
+
+    <div class="row" data-key="trajectory">
+      <div class="info"><strong>Trajectory logging</strong><p>Record every agent step for future training.</p></div>
+      <label class="switch"><input type="checkbox" id="trajectory"><span></span></label>
+    </div>
+
+    <div class="row" data-key="api_server">
+      <div class="info"><strong>REST API / webhook</strong><p>External programs call /api/v1/chat.</p></div>
+      <label class="switch"><input type="checkbox" id="api_server"><span></span></label>
+    </div>
+
+    <div class="row" data-key="briefing">
+      <div class="info"><strong>Daily briefing</strong><p>Compose and send a briefing (/briefing).</p></div>
+      <label class="switch"><input type="checkbox" id="briefing"><span></span></label>
+    </div>
+
+    <div class="row" data-key="documents">
+      <div class="info"><strong>Document parsing</strong><p>Read PDF / DOCX / XLSX / CSV files.</p></div>
+      <label class="switch"><input type="checkbox" id="documents"><span></span></label>
+    </div>
+
+    <div class="row" data-key="memory_graph">
+      <div class="info"><strong>Memory graph</strong><p>Visualize memory facts and their connections.</p></div>
+      <label class="switch"><input type="checkbox" id="memory_graph"><span></span></label>
+    </div>
+
+    <div class="row" data-key="safety_confirm">
+      <div class="info"><strong>Dangerous command confirmation</strong><p>Block rm -rf / dd / mkfs until explicitly confirmed.</p></div>
+      <label class="switch"><input type="checkbox" id="safety_confirm"><span></span></label>
+    </div>
+
+    <div class="row" data-key="notifications">
+      <div class="info"><strong>Notifications</strong><p>Notify after cron jobs run.</p></div>
+      <label class="switch"><input type="checkbox" id="notifications"><span></span></label>
+    </div>
+
+    <div class="row" data-key="notifications.channel">
+      <div class="info"><strong>Notification channel</strong><p>log | telegram | discord | slack | whatsapp | email.</p></div>
+      <input type="text" id="notifications_channel" class="text" placeholder="log">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>MCP servers (JSON)</h2>
+    <textarea id="mcp_servers" class="json" placeholder='{"github": {"command": "npx", "args": ["-y", "server"]}}'></textarea>
+    <h2>Cron jobs (JSON)</h2>
+    <textarea id="cron_jobs" class="json" placeholder='[{"task": "daily summary", "daily_at": "08:00"}]'></textarea>
+  </section>
+
+  <div class="savebar">
+    <span id="save_status"></span>
+    <button id="save">Save settings</button>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

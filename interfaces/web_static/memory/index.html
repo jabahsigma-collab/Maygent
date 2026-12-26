@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maygent - Memory Graph</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo">Maygent</span>
+  <span class="badge">Memory graph</span>
+  <nav>
+    <a href="/">Chat</a>
+    <a href="/settings">Settings</a>
+    <a href="/tree">Tree</a>
+    <a href="/history">History</a>
+    <a href="/memory" class="active">Memory</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Memory facts and connections</h2>
+    <p class="hint">Facts are linked when they share keywords.</p>
+    <div id="graph"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

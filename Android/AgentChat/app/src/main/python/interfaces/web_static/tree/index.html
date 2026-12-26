@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maygent - Subagent Tree</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo">Maygent</span>
+  <span class="badge">Subagent tree</span>
+  <nav>
+    <a href="/">Chat</a>
+    <a href="/settings">Settings</a>
+    <a href="/tree" class="active">Tree</a>
+    <a href="/history">History</a>
+    <a href="/memory">Memory</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Agent delegation tree</h2>
+    <p class="hint">Shows subagents spawned by the main agent and what they did.</p>
+    <div id="tree"></div>
+  </section>
+
+  <section class="card">
+    <h2>Agent-to-agent discussions</h2>
+    <p class="hint">Conversations between two agents - what they discussed.</p>
+    <div id="a2a"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

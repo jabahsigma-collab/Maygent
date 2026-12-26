@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maygent - Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo">Maygent</span>
+  <span class="badge" id="status">loading...</span>
+  <nav>
+    <a href="/" class="active">Chat</a>
+    <a href="/settings">Settings</a>
+    <a href="/tree">Tree</a>
+    <a href="/history">History</a>
+    <a href="/memory">Memory</a>
+  </nav>
+  <button id="newchat" class="newchat">New chat</button>
+</header>
+
+<main id="chat"></main>
+
+<footer>
+  <input id="input" placeholder="Message Maygent... (Enter to send)" autocomplete="off">
+  <label><input type="checkbox" id="stream"> quick stream</label>
+  <button id="send">Send</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

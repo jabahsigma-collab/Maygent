@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Runtime data (auto-created)
+data/
+config.json
+skills/
+
+# Android / Gradle
+Android/AgentChat/.gradle/
+Android/AgentChat/build/
+Android/AgentChat/app/build/
+Android/AgentChat/local.properties
+Android/AgentChat/.idea/
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db

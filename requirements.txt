@@ -1,0 +1,17 @@
+# Maygent dependencies
+#
+# Maygent is designed to run on the Python STANDARD LIBRARY only,
+# so it works on a phone (Termux/Android) without pip installs.
+#
+# All required modules are bundled with Python:
+#   json, os, sys, sqlite3, time, datetime, platform, socket, urllib,
+#   subprocess, re, threading, http.server
+#
+# The packages below are OPTIONAL extras that improve the experience
+# when available. The agent works fully without them.
+
+# --- Optional: a more robust HTTP client (stdlib urllib is the fallback) ---
+requests>=2.31.0
+
+# --- Optional: nicer terminal output with colors/links ---
+rich>=13.0.0
