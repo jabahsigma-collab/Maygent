@@ -54,6 +54,18 @@ def _save_state(state):
             json.dump(state, f)
 
 
+LOG_PATH = os.path.join(ROOT, ".publish_log.txt")
+
+
+def log(msg):
+    import time as _time
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as f:
+            f.write("%s %s\n" % (_time.strftime("%H:%M:%S"), msg))
+    except OSError:
+        pass
+
+
 def api(path, method="GET", body=None):
     req = urllib.request.Request(
         API + path,
@@ -67,8 +79,10 @@ def api(path, method="GET", body=None):
             "Content-Type": "application/json",
         },
     )
+    log("%s %s" % (method, path[:90]))
     with urllib.request.urlopen(req, timeout=60) as resp:
         raw = resp.read().decode("utf-8", "replace")
+        log("  ok %s bytes" % len(raw))
         return json.loads(raw) if raw else {}
 
 
