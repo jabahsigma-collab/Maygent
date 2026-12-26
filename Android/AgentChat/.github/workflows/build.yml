@@ -1,0 +1,55 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 1. Сначала распаковываем архив (если в репозитории лежит AgentChat.zip)
+      - name: Unpack AgentChat.zip
+        run: |
+          ZIP=$(find . -maxdepth 2 -name "AgentChat.zip" | head -n 1)
+          if [ -n "$ZIP" ]; then
+            echo "Распаковываю $ZIP"
+            unzip -oq "$ZIP" -d "$(dirname "$ZIP")"
+          else
+            echo "Архива нет — использую файлы репозитория"
+          fi
+          if [ -f gradlew ]; then DIR=.; else DIR=$(dirname "$(find . -maxdepth 3 -name gradlew | head -n 1)"); fi
+          echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
+          echo "Проект: $DIR"
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      # Android SDK уже есть на ubuntu-latest; setup-android@v3 падает на устаревшем пакете 'tools'
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+
+      # 2. Затем билд 32 и 64 бит
+      - name: Build 32-bit and 64-bit
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3; do
+            ./gradlew assembleArm32Release assembleArm64Release --no-daemon && exit 0
+            echo "Попытка $i не удалась — повторяю через 20 секунд…"
+            sleep 20
+          done
+          exit 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentChat-32bit
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/arm32/release/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentChat-64bit
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/arm64/release/*.apk
