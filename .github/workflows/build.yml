@@ -1,0 +1,59 @@
+name: Build AgentChat APK (Maygent)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set project directory
+        run: |
+          DIR=Android/AgentChat
+          if [ ! -f "$DIR/gradlew" ]; then
+            DIR=$(find . -maxdepth 3 -name gradlew | head -n 1 | xargs dirname)
+          fi
+          echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
+          echo "Building project: $DIR"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Accept Android licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build 32-bit and 64-bit APKs
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3; do
+            ./gradlew assembleArm32Release assembleArm64Release --no-daemon && exit 0
+            echo "Attempt $i failed - retrying in 20s..."
+            sleep 20
+          done
+          exit 1
+
+      - name: Upload 32-bit APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AgentChat-32bit
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/arm32/release/*.apk
+
+      - name: Upload 64-bit APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AgentChat-64bit
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/arm64/release/*.apk
